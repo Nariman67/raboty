@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Нариман. Сайты для бизнеса</title>
 <meta name="description" content="Делаю сайты для бизнеса. Посмотрите работы и напишите мне.">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#06080c">
 <meta property="og:title" content="Нариман. Сайты для бизнеса">
 <meta property="og:description" content="Посмотрите готовые работы">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://nariman67.github.io/raboty/og.jpg">
+<meta property="og:image" content="https://nariman67.github.io/raboty/og.jpg?v=4">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=1">
+<link rel="preload" href="fonts/tenor-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="v/ulica-m.webp" as="image" media="(max-aspect-ratio:4/5)">
+<link rel="stylesheet" href="site.css?v=4">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<canvas id="rain" aria-hidden="true"></canvas>
 <header class="top">
   <a href="#start" class="mark">Нариман</a>
   <nav><a href="#raboty">Работы</a><a href="#kak">Порядок</a><a href="#napisat">Контакты</a><a href="#komanda">Команда</a></nav>
@@ -24,56 +25,72 @@
 
 <main>
 <section class="hero" id="start">
+  <div class="street" id="street" data-sign="Ваше название">
+    <picture><source media="(max-aspect-ratio:4/5)" srcset="v/ulica-m.webp"><img class="photo" src="v/ulica-1280.webp" alt="" loading="lazy" decoding="async"></picture>
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
   <div class="hero-text">
     <p class="from" id="from" hidden></p>
-    <h1>Сайт для <br>вашего бизнеса</h1>
-    <p class="sub">Клиент видит цены и записывается сам</p>
+    <h1>Сайт для вашего бизнеса</h1>
+    <p class="sub">Клиенты видят цены и записываются сами, даже когда вы закрыты</p>
   </div>
-  <div class="stage" id="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="flat" id="flat"><img src="v/lion.webp" alt="Сайт барбершопа «Лион» на экране телефона" width="390" height="844"></div>
-  </div>
-  <div class="hero-foot">
-    <a class="now" id="now" href="https://nariman67.github.io/lion-mahachkala/" target="_blank" rel="noopener"><b>Лион</b><span>барбершоп, Махачкала</span></a>
-    <a class="btn" data-write href="https://t.me/nnariman1">Обсудить сайт</a>
-  </div>
+  <a class="btn" data-write href="https://t.me/nnariman1">Обсудить сайт</a>
 </section>
 
 <section class="works" id="raboty">
-  <h2>Работы</h2>
-  <p class="lead">Нажмите на любую, сайт откроется</p>
+  <h2>Мои работы</h2>
+  <p class="lead">Нажмите на любую, и сайт откроется</p>
   <div class="grid" id="grid"></div>
 </section>
 
 <section class="look" id="vnutri">
   <h2>Что будет на вашем сайте</h2>
-  <div class="cuts">
-    <figure><img src="v/k-ceny-640.webp" srcset="v/k-ceny-640.webp 640w, v/k-ceny-960.webp 960w" sizes="(max-width:760px) 100vw, 33vw" width="960" height="1477" loading="lazy" decoding="async" alt="Цены на сайте барбершопа Uppercut"><figcaption>Цены видны сразу</figcaption></figure>
-    <figure><img src="v/k-zapis-640.webp" srcset="v/k-zapis-640.webp 640w, v/k-zapis-960.webp 960w" sizes="(max-width:760px) 100vw, 33vw" width="960" height="1477" loading="lazy" decoding="async" alt="Окно записи на сайте барбершопа «Лион»"><figcaption>Запись без звонка</figcaption></figure>
-    <figure><img src="v/k-adres-640.webp" srcset="v/k-adres-640.webp 640w, v/k-adres-960.webp 960w" sizes="(max-width:760px) 100vw, 33vw" width="960" height="1477" loading="lazy" decoding="async" alt="Адрес на сайте автосервиса «М1 Авто»"><figcaption>Вас легко найти</figcaption></figure>
+  <div class="three">
+    <figure data-on>
+      <div class="scene"><img src="v/s-ceny-640.webp" srcset="v/s-ceny-640.webp 640w, v/s-ceny-1080.webp 1080w" sizes="(max-width:760px) 92vw, 31vw" width="1080" height="1440" loading="lazy" decoding="async" alt="">
+        <div class="screen prices" aria-hidden="true"><b>Услуги</b><p><span>Стрижка</span><span>1 500 <i class="rub"></i></span></p><p><span>Борода</span><span>900 <i class="rub"></i></span></p><p><span>Комплекс</span><span>2 100 <i class="rub"></i></span></p><p><span>Детская</span><span>1 000 <i class="rub"></i></span></p><em>Записаться</em></div></div>
+      <figcaption><h3>Цены и услуги</h3><p>Человек сразу видит, что вы делаете и сколько это стоит.</p></figcaption>
+    </figure>
+    <figure data-on>
+      <div class="scene"><img src="v/s-zapis-640.webp" srcset="v/s-zapis-640.webp 640w, v/s-zapis-1080.webp 1080w" sizes="(max-width:760px) 92vw, 31vw" width="1080" height="1440" loading="lazy" decoding="async" alt="">
+        <div class="screen hours" aria-hidden="true"><b>Пятница</b><div><span>12:00</span><span>13:30</span><span>15:00</span><span class="pick">16:30</span><span>18:00</span><span>19:30</span></div><em><u>Записаться</u><u>Вы записаны</u></em></div></div>
+      <figcaption><h3>Запись в любое время</h3><p>Клиент сам выбирает удобный час, даже поздно вечером.</p></figcaption>
+    </figure>
+    <figure data-on>
+      <div class="scene"><img src="v/s-put-640.webp" srcset="v/s-put-640.webp 640w, v/s-put-1080.webp 1080w" sizes="(max-width:760px) 92vw, 31vw" width="1080" height="1440" loading="lazy" decoding="async" alt="">
+        <div class="screen way" aria-hidden="true"><svg viewBox="0 0 200 388" preserveAspectRatio="xMidYMid slice"><g class="roads"><rect x="-14" y="-20" width="40" height="62" rx="3"/><rect x="52" y="-20" width="42" height="62" rx="3"/><rect x="106" y="-20" width="42" height="62" rx="3"/><rect x="160" y="-20" width="54" height="62" rx="3"/><rect x="-14" y="54" width="40" height="58" rx="3"/><rect x="52" y="54" width="42" height="58" rx="3"/><rect x="106" y="54" width="42" height="58" rx="3"/><rect x="160" y="54" width="54" height="58" rx="3"/><rect x="-14" y="124" width="40" height="64" rx="3"/><rect x="52" y="124" width="42" height="64" rx="3"/><rect x="106" y="124" width="42" height="64" rx="3"/><rect x="160" y="124" width="54" height="64" rx="3"/><rect x="-14" y="200" width="40" height="58" rx="3"/><rect x="52" y="200" width="42" height="58" rx="3"/><rect x="106" y="200" width="42" height="58" rx="3"/><rect x="160" y="200" width="54" height="58" rx="3"/><rect x="-14" y="270" width="40" height="60" rx="3"/><rect x="52" y="270" width="42" height="60" rx="3"/><rect x="106" y="270" width="42" height="60" rx="3"/><rect x="160" y="270" width="54" height="60" rx="3"/><rect x="-14" y="342" width="40" height="60" rx="3"/><rect x="52" y="342" width="42" height="60" rx="3"/><rect x="106" y="342" width="42" height="60" rx="3"/><rect x="160" y="342" width="54" height="60" rx="3"/></g><path class="route" pathLength="1" d="M100 306V264H46V194H154V118H100V84"/><circle class="me" cx="100" cy="306" r="7"/><g class="pin"><circle cx="100" cy="72" r="16"/><circle cx="100" cy="72" r="5.5"/></g></svg><em>Показать путь</em></div></div>
+      <figcaption><h3>Адрес и дорога</h3><p>Одно нажатие, и телефон ведёт прямо к вашей двери.</p></figcaption>
+    </figure>
   </div>
-  <p class="lead">Нужен бот, который отвечает клиентам, или учёт заявок? Тоже сделаю.</p>
+  <p class="more">Если нужен бот, который отвечает клиентам, или учёт заявок, это я тоже делаю.</p>
 </section>
 
 <section class="steps" id="kak">
   <h2>Как всё пройдёт</h2>
-  <p>Сначала покажу, каким будет ваш сайт. Платить за это не нужно.</p>
-  <p>Понравится, подпишем договор. Половина суммы сразу.</p>
-  <p>Через 7–10 дней сайт работает. Тогда и вторая половина.</p>
+  <div class="arcade" id="arcade" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="v/arka-m.webp" width="1170" height="599"><img src="v/arka-1920.webp" srcset="v/arka-1200.webp 1200w, v/arka-1920.webp 1920w" sizes="(max-width:1400px) 100vw, 1400px" width="1920" height="801" loading="lazy" decoding="async" alt=""></picture><i></i><i></i><i></i><i></i><i></i></div>
+  <ol class="five" id="five">
+    <li><h3>Демо</h3><p>Я бесплатно показываю, каким будет ваш сайт.</p></li>
+    <li><h3>Предоплата</h3><p>Если вам нравится, вы&nbsp;вносите половину суммы.</p></li>
+    <li><h3>Работа</h3><p>За 7–10 дней я&nbsp;полностью делаю сайт.</p></li>
+    <li><h3>Готовый сайт</h3><p>Вы всё смотрите и&nbsp;вносите вторую половину.</p></li>
+    <li><h3>Открытие</h3><p>Я подключаю адрес, и сайт видят все.</p></li>
+  </ol>
+  <p class="more">После открытия я ещё 30&nbsp;дней бесплатно вношу правки и&nbsp;остаюсь с&nbsp;вами на&nbsp;связи.</p>
 </section>
 
 <section class="end" id="napisat">
+  <div class="wall" data-on><picture><source media="(max-width:760px)" srcset="v/stena-m.webp" width="760" height="1020"><img src="v/stena-1920.webp" srcset="v/stena-1280.webp 1280w, v/stena-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture></div>
   <h2>Обсудим ваш сайт</h2>
-  <p class="lead">Звоните или пишите, отвечаю сам</p>
+  <p class="lead">Позвоните или напишите, я отвечаю сам</p>
   <a class="big" href="tel:+79821480320">+7 982 148-03-20</a>
   <div class="ways" id="ways"><a class="btn" data-write href="https://t.me/nnariman1">Написать в Telegram</a></div>
 </section>
 
 <section class="team" id="komanda">
+  <svg class="ruble" data-on viewBox="0 0 160 200" role="img" aria-label="Знак рубля"><path d="M52 186V16h44a42 42 0 0 1 0 84H26M26 138h74"/></svg>
   <h2>Приведите клиента, я&nbsp;заплачу</h2>
   <p class="lead">Знаете барбера, стоматолога или хозяина кафе, которому нужен сайт? Познакомьте нас. Он&nbsp;закажет сайт, вы&nbsp;получите деньги.</p>
-  <canvas id="seat" role="img" aria-label="Знак рубля из строк кода"></canvas>
-  <p class="more">Продавать и вкладывать ничего не нужно: сайт делаю я, договор подписываю&nbsp;я. Сколько плачу и&nbsp;с&nbsp;чего начать, расскажу в&nbsp;команде.</p>
+  <p class="more">Продавать и вкладывать ничего не нужно: сайт делаю&nbsp;я, с&nbsp;клиентом договариваюсь тоже&nbsp;я. Сколько плачу и&nbsp;с&nbsp;чего начать, расскажу в&nbsp;команде.</p>
   <p class="rule">В команду беру только подписчиков моего канала</p>
   <div class="ways"><a class="btn" data-channel href="https://t.me/nnariman_bot?start=sait" rel="noopener">Подписаться на канал</a><a class="btn quiet" data-team href="https://t.me/nnariman1">Хочу в команду</a></div>
 </section>
@@ -81,11 +98,8 @@
 
 <div class="bar" id="bar"><a class="btn" data-write href="https://t.me/nnariman1">Обсудить сайт</a></div>
 
-<script src="data.js?v=1"></script>
-<script src="kod.js?v=1"></script>
-<script src="code.js?v=1"></script>
-<script src="site.js?v=1"></script>
-<script src="team.js?v=1"></script>
-<script type="module" src="hero.js?v=1"></script>
+<script src="data.js?v=4"></script>
+<script src="site.js?v=4"></script>
+<script src="vitrina.js?v=4"></script>
 </body>
 </html>

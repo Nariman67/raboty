@@ -1,14 +1,18 @@
-/* личная ссылка друга, готовое сообщение, карточки работ, появление при прокрутке */
+/* личная ссылка друга, вывеска с именем клиента, готовое сообщение, карточки работ, свет при прокрутке */
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* ?egor -> «от Егора». Код помнится, пока открыта вкладка. Неизвестный код тоже доходит до Наримана. */
   let code = (location.search.slice(1).split("&")[0] || "").split("=")[0].toLowerCase();
-  if (!/^[a-z0-9_-]{2,20}$/.test(code) || /^(utm|yclid|gclid|fbclid|from|ref)/.test(code)) code = "";
+  if (!/^[a-z0-9_-]{2,20}$/.test(code) || /^(utm|yclid|gclid|fbclid|from|ref|imya$)/.test(code)) code = "";
   try { code ? sessionStorage.setItem("ot", code) : code = sessionStorage.getItem("ot") || ""; } catch {}
   const from = code && (Object.hasOwn(FRIENDS, code) ? FRIENDS[code] : code);
   const text = "Здравствуйте! " + (from ? `Я от ${from}. ` : "") + "Хочу обсудить сайт.";
   if (from) { const f = $("#from"); f.textContent = "Вы от " + from; f.hidden = false; }
+
+  /* ?egor&imya=Барбершоп -> на вывеске первого экрана горит имя этого заведения */
+  const shop = (new URLSearchParams(location.search).get("imya") || "").replace(/[^\p{L}\p{N} .,&«»'’-]/gu, "").trim().slice(0, 22);
+  if (shop) $("#street").dataset.sign = shop;
 
   const q = encodeURIComponent(text), tg = `https://t.me/${CONTACT.telegram}?text=${q}`;
   const wa = CONTACT.whatsapp && `https://wa.me/${CONTACT.whatsapp}?text=${q}`;
@@ -22,9 +26,9 @@
   /* когда способов несколько, верхние кнопки ведут к выбору, а не сразу в Telegram */
   if (wa || CONTACT.phone) $$(".hero [data-write], .bar [data-write]").forEach(a => a.href = "#napisat");
 
-  $("#grid").innerHTML = WORKS.map(w => `<a class="work" href="${w.url}" target="_blank" rel="noopener">
-    <span class="phone"><img src="v/${w.id}.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video data-src="v/${w.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
-    <b>${w.name}</b><span class="what">${w.what}</span><span class="now-tag">${w.now}</span></a>`).join("");
+  $("#grid").innerHTML = WORKS.map((w, n) => `<a class="work" href="${w.url}" target="_blank" rel="noopener" style="--d:${n < 3 ? [.15, 0, .3][n] : (n - 3) * .15}s">
+    <span class="phone"><span class="glass"><img src="v/${w.id}.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video data-src="v/${w.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span><span class="mirror" aria-hidden="true"><img src="v/${w.id}.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span></span>
+    <span class="under"><b>${w.name}</b><span>${w.what}</span><span>${w.now}</span></span></a>`).join("");
 
   /* видео в карточках: грузятся и играют только на экране */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, save = navigator.connection?.saveData;
@@ -38,35 +42,23 @@
     $$(".work video").forEach(v => see.observe(v));
   }
 
-  /* карточка: снимок собран из букв кода, буквы осыпаются сверху вниз и остаётся сайт */
-  const rain = typeof CODE !== "undefined" && document.documentElement.classList.contains("rain") && !calm;
-  const reveal = (ph, n) => {
-    const img = $("img", ph), w = ph.clientWidth, h = ph.clientHeight, r = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * r), H = Math.round(h * r), C = Math.round(w / 5.6), R = Math.round(h / 9.8);
-    const mk = (a, b) => { const c = document.createElement("canvas"); c.width = a; c.height = b; return [c, c.getContext("2d")]; };
-    const [lo, l] = mk(C, R); l.drawImage(img, 0, 0, C, R);
-    const [c, g] = mk(W, H); g.imageSmoothingEnabled = false; g.fillStyle = "#23262c"; g.fillRect(0, 0, W, H);
-    g.globalCompositeOperation = "lighter"; g.drawImage(lo, 0, 0, W, H); g.drawImage(lo, 0, 0, W, H);
-    g.globalCompositeOperation = "destination-in"; g.drawImage(CODE.mask(C, R, W, H, n % 6), 0, 0);
-    g.globalCompositeOperation = "destination-over"; g.fillStyle = "#08090b"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over";
-    ph.append(c); ph.classList.add("ok");
-    const late = Array.from({ length: C }, () => Math.random()), done = new Float32Array(C), cw = W / C, chh = H / R; let t0 = 0;
-    const step = t => {
-      t0 ||= t; const k = Math.max(0, (t - t0 - 350 - (n % 4) * 130) / 1500); let left = 0;
-      for (let x = 0; x < C; x++) {
-        const y = Math.min(R, Math.floor((k * 1.55 - late[x] * .55) * R)); if (y < R) left = 1;
-        if (y > done[x]) { g.clearRect(Math.floor(x * cw), 0, Math.ceil(cw) + 1, y * chh); if (y < R) { g.fillStyle = "#f1f3f6"; g.fillRect(x * cw + cw * .2, (y - 1) * chh, cw * .5, chh * .7); } done[x] = y; }
-      }
-      left ? requestAnimationFrame(step) : c.remove();
-    };
-    requestAnimationFrame(step);
-  };
-  if (rain) {
-    const see = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; see.unobserve(e.target);
-      $("img", e.target).decode().catch(() => {}).then(() => { try { reveal(e.target, $$(".phone").indexOf(e.target)); } catch { e.target.classList.add("ok"); } });
-    }), { threshold: .3 });
-    $$(".phone").forEach(p => see.observe(p));
-  } else $$(".phone").forEach(p => p.classList.add("ok"));
+  /* свет: экраны работ, сцены с телефоном, стена и знак рубля загораются, когда до них долистали */
+  const light = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); light.unobserve(e.target); } }), { threshold: .3 });
+  $$(".phone, [data-on]").forEach(p => light.observe(p));
+
+  /* пять окон: на компьютере зажигаются одно за другим, на телефоне вместе со своим шагом */
+  const win = $$("#arcade i"), li = $$("#five li"), narrow = matchMedia("(max-width:760px)");
+  const turn = n => { win[n].classList.add("lit"); li[n].classList.add("lit"); };
+  let went = false;
+  const row = new IntersectionObserver(es => { if (!es[0].isIntersecting || narrow.matches || went) return; went = true; li.forEach((_, n) => setTimeout(turn, 250 + n * 520, n)); }, { threshold: .45 });
+  row.observe($("#arcade"));
+  const each = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && narrow.matches) turn(li.indexOf(e.target)); }), { rootMargin: "0px 0px -22% 0px", threshold: .6 });
+  li.forEach((x, n) => {
+    each.observe(x);
+    /* навели на шаг: горит его окно, остальные притихли */
+    x.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; went = true; li.forEach((y, k) => { turn(k); y.classList.toggle("now", k === n); win[k].style.opacity = k === n ? 0 : .72; }); });
+    x.addEventListener("pointerleave", () => { x.classList.remove("now"); win.forEach(w => w.style.opacity = ""); });
+  });
 
   /* нижняя кнопка: появляется после первого экрана, прячется у последнего */
   const bar = $("#bar"), state = { hero: true, end: false, team: false };
